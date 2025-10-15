@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIT Sports Ground Lending - Book Your Field</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+       body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #57a0ff 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .sports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .sport-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sport-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .sport-image {
+            width: 100%;
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .sport-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 30px;
+            transition: transform 0.5s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .sport-card:hover .sport-image img {
+            transform: scale(1.1);
+        }
+
+        .sport-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 100%);
+            pointer-events: none;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-size: 4rem;
+            color: white;
+        }
+
+        .sport-content {
+            padding: 1.5rem;
+        }
+
+        .sport-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #333;
+        }
+
+        .sport-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .price-tag small {
+            font-size: 0.8rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .sport-features {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+
+        .feature-tag {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .book-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .book-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .book-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            animation: modalSlideIn 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: scale(0.8) translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn, .close-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .close-btn {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .close-btn:hover {
+            background: #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .sports-grid { grid-template-columns: 1fr; }
+        }
+        .ait{
+            height: 70px;
+            position: relative;left: -820px;
+        }
+        
+    </style>
+</head>
+<body>
+  
+    
+    <header class="header">
+        <div class="header-content">
+            <h1>AIT Sports Ground Lending</h1>
+            <img src="https://upload.wikimedia.org/wikipedia/en/6/6a/AIT_Pune_logo.gif" alt="ait" class="ait">
+
+            <button class="nav-btn" onclick="scrollToSports()">View Grounds</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h2>Book Your Perfect Playing Field</h2>
+            <p>Premium college sports facilities available for lending</p>
+        </div>
+
+        <div class="sports-grid" id="sportsGrid">
+            <!-- Sports cards will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <h3>Book <span id="modalSportName"></span></h3>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="userName" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" id="userPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="bookingDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Time Slot</label>
+                    <select id="timeSlot" required>
+                        <option value="">Select Time</option>
+                        <option value="6:00 AM - 8:00 AM">6:00 AM - 8:00 AM</option>
+                        <option value="8:00 AM - 10:00 AM">8:00 AM - 10:00 AM</option>
+                        <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</option>
+                        <option value="2:00 PM - 4:00 PM">2:00 PM - 4:00 PM</option>
+                        <option value="4:00 PM - 6:00 PM">4:00 PM - 6:00 PM</option>
+                        <option value="6:00 PM - 8:00 PM">6:00 PM - 8:00 PM</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="submit-btn">Confirm Booking</button>
+                    <button type="button" class="close-btn" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const sports = [
+            {
+                name: 'Cricket',
+                icon: '🏏',
+                image: 'https://www.gwsportsapp.in/media/ground-images/gallery/MC45ODIxNTAwMCAxNjczMjU1MTgy.jpeg',
+                description: 'Full-size cricket ground with turf wicket, practice nets, and pavilion. Perfect for matches and training sessions.',
+                features: ['Turf Wicket', 'Practice Nets', 'Pavilion', 'Scoreboard'],
+                price: 800
+            },
+            {
+                name: 'Football',
+                icon: '⚽',
+                image: 'https://arunachaltimes.in/wp-content/uploads/2024/09/Tawang-high-altitude-soccer-stadium-chosen-as-trg-centre-by-AIFF.webp',
+                description: 'Standard FIFA-size football field with natural grass surface and professional goal posts.',
+                features: ['Natural Grass', 'Goal Posts', 'Dugouts', 'Floodlights'],
+                price: 700
+            },
+            {
+                name: 'Basketball',
+                icon: '🏀',
+                image: 'https://5.imimg.com/data5/SELLER/Default/2023/8/335122442/GI/HG/ER/19508713/synthetic-basketball-court-500x500.jpeg',
+                description: 'Indoor/outdoor basketball court with premium flooring and adjustable hoops.',
+                features: ['Premium Floor', 'Pro Hoops', 'Seating', 'Score System'],
+                price: 500
+            },
+            {
+                name: 'Tennis',
+                icon: '🎾',
+                image: 'https://a.storyblok.com/f/320069/990x450/17426742a6/standard-tennis-court-dimensions-and-sizing-guide.jpg/m/3840x0/filters:quality(80)',
+                description: 'Professional tennis courts with synthetic hard court surface and proper net systems.',
+                features: ['Hard Court', 'Net System', 'Lighting', 'Seating'],
+                price: 400
+            },
+            {
+                name: 'Badminton',
+                icon: '🏸',
+                image: 'https://sportsmark.net/wp-content/uploads/2023/03/How-To-Set-Up-A-Badminton-Court.jpg',
+                description: 'Indoor badminton courts with wooden flooring and international standard height.',
+                features: ['Wooden Floor', 'Pro Nets', 'AC Hall', '4 Courts'],
+                price: 300
+            },
+            {
+                name: 'Volleyball',
+                icon: '🏐',
+                image: 'https://5.imimg.com/data5/SELLER/Default/2023/8/335130607/HW/CU/LO/19508713/synthetic-volleyball-court.jpg',
+                description: 'Outdoor and indoor volleyball courts with sand and wooden court options.',
+                features: ['Sand Court', 'Indoor Court', 'Net Setup', 'Seating'],
+                price: 400
+            },
+            {
+                name: 'Squash',
+                icon: '🎯',
+                image: 'https://blog.controlthet.com/hubfs/283421459_5003503126394029_1561931052687832035_n.jpg',
+                description: 'Air-conditioned squash courts with glass back wall and wooden flooring.',
+                features: ['AC Room', 'Glass Wall', 'Wooden Floor', 'Pro Standard'],
+                price: 350
+            },
+            {
+                name: 'Kabaddi',
+                icon: '🤼',
+                image: 'https://5.imimg.com/data5/SELLER/Default/2024/6/425192177/CX/JJ/UY/220766745/synthetic-basketball-court.jpeg',
+                description: 'Traditional kabaddi arena with proper mat and surrounding safety measures.',
+                features: ['Pro Mat', 'Safety Zone', 'Seating', 'Timer System'],
+                price: 500
+            }
+        ];
+
+        let currentSport = '';
+        let currentPrice = 0;
+
+        function renderSports() {
+            const grid = document.getElementById('sportsGrid');
+            sports.forEach((sport, index) => {
+                const card = document.createElement('div');
+                card.className = 'sport-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <div class="sport-image">
+                        <img src="${sport.image}" alt="${sport.name}" onerror="this.parentElement.innerHTML='<div class=\\'image-placeholder\\'>${sport.icon}</div>'">
+                    </div>
+                    <div class="sport-content">
+                        <div class="sport-title">${sport.name}</div>
+                        <div class="sport-description">${sport.description}</div>
+                        <div class="price-tag">₹${sport.price} <small>per 2 hours</small></div>
+                        <div class="sport-features">
+                            ${sport.features.map(f => `<span class="feature-tag">${f}</span>`).join('')}
+                        </div>
+                        <button class="book-btn" onclick="openModal('${sport.name}', ${sport.price})">
+                            Book Now
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openModal(sportName, price) {
+            currentSport = sportName;
+            currentPrice = price;
+            document.getElementById('modalSportName').textContent = sportName;
+            document.getElementById('bookingModal').style.display = 'flex';
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').min = today;
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+            document.getElementById('bookingForm').reset();
+        }
+
+        function scrollToSports() {
+            document.getElementById('sportsGrid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value;
+            const phone = document.getElementById('userPhone').value;
+            const email = document.getElementById('userEmail').value;
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('timeSlot').value;
+
+            alert(`Booking Confirmed! ✅\n\nSport: ${currentSport}\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nDate: ${date}\nTime: ${time}\nPrice: ₹${currentPrice} per 2 hours\n\nTotal Amount: ₹${currentPrice}\n\nYou will receive a confirmation email shortly.`);
+            
+            closeModal();
+        });
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        renderSports();
+    </script>
+</body>
+</html>
